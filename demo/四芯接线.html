@@ -1,0 +1,164 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双模块接线 · 椰岛按钮</title>
+<style>
+:root{--background:#faf8f0;--foreground:#193e35;--muted-foreground:#4e655f;--viz-series-1:#168476;--viz-series-2:#b75941;--red:#b74536;--yellow:#c58b1b}
+body{background:var(--background);color:var(--foreground);max-width:760px;margin:4vh auto;padding:0 4vw;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+button{cursor:pointer;font:inherit;color:inherit;border:1px solid #174a39;background:none;border-radius:25px;padding:6px 16px}
+button[aria-pressed=true]{background:#174a39;color:white}
+.viz-controls,.text-small{text-align:center}.text-muted{font-size:14px;color:var(--muted-foreground)}
+a{color:#147566}
+</style>
+<h1>双模块接线</h1>
+<p>此图展示基础按键测试。圆形版还有独立的 24 灯外圈，使用 G33 和单独的 5 V 分支。</p>
+<div id="island-key-parts">
+  <div class="viz-controls" role="group" aria-label="硬件视图">
+    <button type="button" class="btn" aria-pressed="true" data-mode="assembly">外壳与模块</button>
+    <button type="button" class="btn" aria-pressed="false" data-mode="wire">四芯接线</button>
+  </div>
+  <svg role="img" aria-label="上盖、青轴单键、Wi-Fi 主控和底托，分层示意，非等比例" width="100%" id="ik-assembly">
+    <defs>
+      <g id="ik-key" stroke="var(--cut)" stroke-linejoin="round">
+        <path d="M-13 28L93 52Q102 54 106 49L135 13V37L107 73Q103 78 94 76L-12 52Q-19 50-19 44V21Z" fill="var(--shade)"/>
+        <path d="M104 52V75M-16 41L100 67L134 27" fill="none" stroke="var(--hair)"/>
+        <g transform="matrix(1 .22 -.54 .65 14 -13)">
+          <rect width="120" height="72" rx="8" fill="var(--background)"/>
+          <rect x="7" y="7" width="58" height="58" rx="6" fill="var(--shade)"/>
+          <path d="M76 14H106M76 20H98M76 26H101" stroke="var(--hair)" fill="none"/>
+          <circle cx="79" cy="56" r="4.3" fill="var(--shade)"/>
+          <circle cx="106" cy="56" r="4.3" fill="var(--shade)"/>
+        </g>
+        <path d="M89 10L117 16V30L88 24Z" fill="var(--shade)"/>
+        <path d="M89 10L94 5L121 11L117 16Z M117 16L121 11V23L117 30Z" fill="var(--background)"/>
+        <path d="M91 14L114 19V26L91 21Z" fill="var(--cut)"/>
+        <path d="M2 7L53 18L69 0V15L53 35L2 24Z" fill="var(--lit)" stroke="var(--a)"/>
+        <path d="M1 -22L57 -10L81 -37L72 7L54 25L-1 12L-7 7Z" fill="var(--switchwall)"/>
+        <path d="M-7 4L3 -29L25 -56L80 -44L83 -25L59 4L53 24L-2 12Q-7 11-7 4Z" fill="var(--switchwall)" stroke="var(--b)"/>
+        <path d="M3 -29Q3 -32 7 -36L24 -55Q26 -58 31 -57L77 -47Q83 -46 80 -42L61 -20Q59 -17 54 -18L8 -28Q4 -28 3 -29Z" fill="var(--switch)" stroke="var(--b)"/>
+        <path d="M58 -18L53 23M8 -30Q35 -29 56 -20" fill="none" stroke="var(--b)"/>
+      </g>
+      <g id="ik-atom" stroke="var(--cut)" stroke-linejoin="round">
+        <path d="M-30 38L46 54Q52 55 57 50L91 11V38L57 78Q54 82 46 81L-30 65Q-36 64-36 58V30Z" fill="var(--shade)"/>
+        <path d="M54 53V80M-33 59L50 77" stroke="var(--hair)" fill="none"/>
+        <g transform="matrix(1 .22 -.54 .65 4 -16)">
+          <rect width="90" height="90" rx="11" fill="var(--shell)"/>
+          <rect x="8" y="8" width="74" height="74" rx="8" fill="var(--shade)"/>
+          <rect x="12" y="12" width="66" height="66" rx="7" fill="var(--background)"/>
+          <rect x="39" y="32" width="12" height="26" rx="6" fill="var(--lit)" stroke="var(--a)"/>
+        </g>
+        <path d="M63 50L83 27V41L63 64Z" fill="var(--cut)"/>
+        <g transform="matrix(1 .21 0 1 -9 49)"><rect width="34" height="13" rx="6" fill="var(--cut)"/><path d="M7 6.5H27" stroke="var(--background)" stroke-width="2.5"/></g>
+      </g>
+      <g id="ik-lid" stroke="var(--cut)" stroke-linejoin="round">
+        <path d="M-122 0V10A122 43 0 0 0 122 10V0Z" fill="var(--shade)"/>
+        <ellipse rx="122" ry="43" fill="var(--background)"/>
+        <ellipse rx="115" ry="39" fill="none" stroke="var(--hair)"/>
+        <path d="M-57 -21L16 -6L-8 22L-81 7Z" fill="var(--shade)"/>
+        <path d="M-57 -14L11 0M-57 -21V-14L-76 8" fill="none"/>
+        <g stroke="var(--a)" stroke-linecap="round" stroke-width="1.8" fill="none" transform="matrix(1 .21 -.46 .56 57 -2)">
+          <path d="M-24 21 Q-4 -4 23 20M4 9 Q6 -8 -1 -18M0 -18Q10 -12 11 11 M-1 -18Q-22 -27 -29 -11Q-19 -16 -7 -14 M0 -18Q12 -31 30 -15Q18 -16 11 -14M-1 -18Q-13 -40 -26 -31L-10 -22M0 -18Q6 -37 22 -32L12 -25M-5 19Q0 21 5 19"/>
+          <circle cx="-8" cy="14" r=".9"/><circle cx="7" cy="14" r=".9"/>
+        </g>
+      </g>
+      <g id="ik-tray" stroke="var(--cut)" stroke-linejoin="round">
+        <path d="M-122 0V22A122 43 0 0 0 122 22V0" fill="var(--shade)"/>
+        <ellipse rx="122" ry="43" fill="var(--background)"/>
+        <ellipse rx="114" ry="37" fill="var(--shade)"/>
+        <path d="M-109 11C-90 -27 90 -27 109 11A114 37 0 0 1-109 11Z" fill="var(--background)" stroke="var(--hair)"/>
+        <path d="M-62 -9L12 6L-1 24L-77 8ZM29 18L42 2L86 11L73 27Z" stroke="var(--hair)" fill="none" stroke-dasharray="4 3"/>
+        <path d="M-87 36V52L-63 59V44Z" fill="var(--cut)"/>
+        <path d="M-111 40V46Q-104 52-92 53V48M85 51V57Q98 56 104 51V45" fill="var(--cut)"/>
+      </g>
+    </defs>
+    <g id="ik-sketch">
+      <path d="M23 87V364M267 87V364" stroke="var(--hair)" fill="none" stroke-dasharray="3 5"/>
+      <use href="#ik-tray" x="145" y="373"/>
+      <use href="#ik-atom" x="94" y="239"/>
+      <path d="M19 339Q60 344 90 315" stroke="var(--cut)" stroke-width="7" fill="none"/>
+      <path d="M74 315L91 294L114 299L97 320Z" fill="var(--shell)" stroke="var(--cut)"/>
+      <use href="#ik-key" x="60" y="165"/>
+      <g fill="none" stroke-width="2.6" stroke-linecap="round">
+        <path d="M171 188C247 202 240 255 176 272" stroke="var(--cut)"/>
+        <path d="M166 187C239 206 232 254 173 276" stroke="var(--red)"/>
+        <path d="M161 186C231 210 227 254 170 280" stroke="var(--yellow)"/>
+        <path d="M156 185C223 214 219 254 167 284" stroke="var(--a)"/>
+      </g>
+      <use href="#ik-lid" x="145" y="50"/>
+    </g>
+    <g id="ik-callouts"></g>
+  </svg>
+  <svg role="img" aria-label="随附四芯线从 ATOM Lite 连到 Unit Key。黑线地，红线供电，黄线驱动灯，白线读取按键。" id="ik-wiring" width="100%" hidden></svg>
+  <div class="text-small text-muted" id="ik-note" aria-live="polite">分层示意 · 原配键帽，局部透光 · 非等比例</div>
+</div>
+<style>
+#island-key-parts{
+ --a:var(--viz-series-1);--b:var(--viz-series-2);
+ --cut:color-mix(in srgb,var(--foreground) 56%,var(--background));
+ --hair:color-mix(in srgb,var(--foreground) 24%,var(--background));
+ --shade:color-mix(in srgb,var(--foreground) 8%,var(--background));
+ --shell:color-mix(in srgb,var(--foreground) 18%,var(--background));
+ --lit:color-mix(in srgb,var(--a) 40%,var(--background));
+ --switch:color-mix(in srgb,var(--b) 18%,var(--background));
+ --switchwall:color-mix(in srgb,var(--b) 32%,var(--background));
+}
+#island-key-parts svg{display:block;overflow:hidden}
+#island-key-parts [hidden]{display:none}
+#island-key-parts svg path,#island-key-parts svg ellipse,#island-key-parts svg rect{vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#island-key-parts svg text{font-family:inherit;fill:var(--foreground);font-size:14px;font-weight:500}
+#island-key-parts svg .sub{fill:var(--muted-foreground);font-size:12px;font-weight:400}
+#island-key-parts .pin{font:12px ui-monospace,monospace}
+</style>
+<script>
+(()=>{
+ const root=document.getElementById("island-key-parts"),gs=id=>root.querySelector("#ik-"+id);
+ const ass=gs("assembly"),wire=gs("wiring"),buttons=[...root.querySelectorAll("button")];
+ const ns="http://www.w3.org/2000/svg";
+ function add(p,tag,attrs,str){const t=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([n,v])=>t.setAttribute(n,v));if(str)t.textContent=str;p.append(t);return t}
+ function txt(p,x,y,str,cl="",al="start"){add(p,"text",{x,y,class:cl,"text-anchor":al},str)}
+ function line(p,d,c="var(--cut)",sw=1){return add(p,"path",{d,stroke:c,"stroke-width":sw,fill:"none","stroke-linecap":"round"})}
+ let current="assembly";
+ function draw(){
+   const w=root.clientWidth;if(!w)return;
+   const narrow=w<465;
+   const k=Math.min(1.13,(w-(narrow?154:212))/303);
+   const start=Math.max(0,(w-303*k-(narrow?154:205))*.45);
+   const x=start+303*k;
+   const v=Math.max(.77,k),h=Math.round(449*v);
+   const sy=y=>y*v;
+   ass.setAttribute("viewBox","0 0 "+w+" "+h);ass.setAttribute("height",h);
+   gs("sketch").setAttribute("transform","translate("+start+" 0) scale("+k+" "+v+")");
+   const bucket=gs("callouts");bucket.replaceChildren();
+   [[257,50,"打印上盖","键帽开孔 · 椰岛图案"],[144,150,"Unit Key · U144","机械青轴 + 单颗 RGB"],[223,229,"随附四芯线","HY2.0-4P · 20 cm"],[175,304,"ATOM Lite · C008","USB-C 供电 · 2.4 GHz"],[250,393,"打印底托","卡槽定位 · 底部防滑"]].forEach(([u,y,title,sub])=>{
+      const left=start+k*u, yy=sy(y);
+      add(bucket,"circle",{cx:left,cy:yy,r:2.4,fill:"var(--cut)"});
+      line(bucket,"M"+(left+5)+" "+yy+"H"+(x-11),"var(--cut)",.85);
+      txt(bucket,x,yy-3,title);txt(bucket,x,yy+16,sub,"sub");
+   });
+   const mid=w/2,top=163;
+   wire.replaceChildren();wire.setAttribute("viewBox","0 0 "+w+" "+(top+218));wire.setAttribute("height",top+218);
+   const pad=Math.min(w*.21,138),size=Math.min(.83,w/490);
+   add(wire,"use",{href:"#ik-atom",transform:"translate("+(pad-27*size)+" "+(55-23*size)+") scale("+size+")"});
+   add(wire,"use",{href:"#ik-key",transform:"translate("+(w-pad-58*size)+" "+(69-11*size)+") scale("+size+")"});
+   txt(wire,pad,144,"ATOM Lite","","middle");txt(wire,w-pad,144,"Unit Key","","middle");
+   const xx=pad+Math.min(52,w*.13),right=w-xx;
+   [["GND","黑 · 共地","GND",0,"var(--cut)"],["5V","红 · 供电","5V",1,"var(--red)"],["GPIO26","黄 · 控灯","LED DIN",1,"var(--yellow)"],["GPIO32","白 · 按键","KEY_OUT",-1,"var(--a)"]].forEach(([left,cn,r,dir,col],i)=>{
+     const y=top+i*53+27;
+     txt(wire,pad,y+4,left,"pin","middle");txt(wire,w-pad,y+4,r,"pin","middle");
+     txt(wire,mid,y-8,cn,"sub","middle");
+     line(wire,"M"+xx+" "+y+"H"+right,col,2);
+     if(dir){const pt=dir>0?right:xx;line(wire,"M"+(pt-7*dir)+" "+(y-4)+"L"+pt+" "+y+"L"+(pt-7*dir)+" "+(y+4),col,2)}
+   });
+ }
+ function change(mode){
+   current=mode==="wire"?"wire":"assembly";
+   buttons.forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===current));
+   ass.toggleAttribute("hidden",current!=="assembly");wire.toggleAttribute("hidden",current!=="wire");
+   gs("note").textContent=current==="wire"?"Grove 直连 · 黄线控制模块内置灯，白线按下为低电平":"分层示意 · 原配键帽，局部透光 · 非等比例";
+   draw();
+ }
+ buttons.forEach(b=>b.onclick=()=>change(b.dataset.mode));
+ change('assembly');
+ new ResizeObserver(draw).observe(root);
+})();
+</script>
+<p><a href="按键模拟.html">试按按钮</a> · <a href="../hardware/圆形版/椰岛按钮.html">查看圆形版装配</a></p></html>

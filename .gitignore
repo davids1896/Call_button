@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+secrets.yaml
+secrets.yml
+secrets.h
+credentials.json
+*.pem
+*.key
+.pio/
+.esphome/
+src/button/model.json
+.DS_Store
+Thumbs.db

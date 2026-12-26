@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>召唤小狗 · 椰岛按钮</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4ec;color:#193e35;font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+body,button{font-family:system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1350px;margin:auto;padding:0 5vw}header,footer,.control,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:86px;border-bottom:1px solid #1a47372d;font-weight:600;letter-spacing:.16em;font-size:14px}
+.serial,.muted,.step,footer{font:12px/1.7 ui-monospace,Consolas,monospace;letter-spacing:.06em;color:#567569}
+.mark{display:inline-flex;align-items:center;gap:12px}.mark:before{content:'';width:24px;height:24px;border-radius:50% 50% 5px 5px;background:#27604a;box-shadow:inset 0 -6px 0 #77c7a5}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);align-items:center;gap:5vw}
+#viewport{position:relative;min-height:490px;height:clamp(510px,76vh,840px);touch-action:none;overflow:hidden;cursor:grab}
+canvas{height:100%;width:100%;display:block;outline:none}#viewport:active{cursor:grabbing}
+.hint{position:absolute;bottom:4%;text-align:center;width:100%;font-size:12px;color:#62766d;pointer-events:none}
+.side{padding:35px 0}h1{font:600 clamp(38px,4.2vw,64px)/1.2 "STSong","SimSun",serif;letter-spacing:.07em;margin:12px 0 18px}
+.step{color:#367f5b;letter-spacing:.15em}.intro{color:#516d62;margin:0 0 24px;max-width:29em;font-size:15px}
+nav{border-bottom:1px solid #20463433;gap:6px}button{color:inherit;cursor:pointer;font-size:14px;font-weight:550;border:0;background:none}
+nav button{padding:12px 0;flex:1;white-space:nowrap;border-bottom:2px solid transparent;color:#687c74}nav button[aria-pressed=true]{border-color:#19523e;color:#163e33}
+nav button:hover{color:#0f714b}dl{margin:15px 0 18px;min-height:130px}dl div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;line-height:2.5}
+dt{color:#547264;font-size:14px}dd{margin:0;font:500 14px/1.6 system-ui,"Microsoft YaHei",sans-serif;text-align:right}
+.control{justify-content:start}#push{background:#174a39;color:#fffcf2;border-radius:28px;padding:13px 25px}
+#push:active{transform:translateY(2px)}#reset{padding:12px 4px;color:#557468}
+#msg{font-size:13px;min-height:43px;color:#587265;margin:13px 0 0}footer{padding:17px 0;border-top:1px solid #1a47372d;letter-spacing:0}
+@media(max-width:780px){main{padding:0 6vw}.layout{display:block}header{height:60px}.serial{font-size:10px}#viewport{height:43vh;min-height:305px}.side{padding:10px 0}.intro{margin-bottom:10px;font-size:14px}h1{font-size:35px;margin:6px 0 8px}dl{margin:10px 0;min-height:unset}dl div{line-height:2.1}.hint{bottom:0}footer{align-items:start;flex-direction:column;gap:3px}}
+</style>
+<main>
+<header><div class="mark">椰岛按钮</div><div class="serial">工作室 &nbsp; / &nbsp; 01</div></header>
+<div class="layout"><div id="viewport"><div class="hint">拖动旋转 · 点一下椰岛试按</div></div>
+<section class="side">
+<div class="step">COCONUT ISLE　/　01</div>
+<h1>召唤小狗</h1>
+<p class="intro" id="intro"></p>
+<nav><button data-v="0" aria-pressed="true">外观</button><button data-v="1">分解</button><button data-v="2">灯环</button><button data-v="3">底座</button></nav>
+<dl id="info"></dl>
+<div class="control"><button id="push">按一下椰岛</button><button id="reset">恢复视角 ↺</button></div>
+<p id="msg" aria-live="polite"></p>
+</section></div>
+<footer><span>装配草模　·　实际灯环尺寸、插头和键程待量</span><span>本地演示　/　不会发送消息</span></footer></main>
+<script>/*LIBRARY*/</script>
+<script>
+const model=/*SCENE*/;
+const $=id=>document.getElementById(id),area=$('viewport'),{D,cap,z,od,id,stroke,r}=model;
+const text=[
+['按下小岛，青轴触发一次召唤。灯环固定在壳内，只有中间的圆盖会动。',
+[['外壳','Ø '+D+' × '+z+' mm'],['圆盖','Ø '+cap+' mm'],['可见灯带','1.95 mm'],['限位行程',stroke.toFixed(1)+' mm']]],
+['从上到下依次是按帽、外壳、扩散圈、灯板、导向托盘和底座。青轴负责触发和回弹。',
+[['圆盖与扩散圈','单边间隙 0.55 mm'],['导向套','带防转筋'],['按帽接触点','中心薄胶垫'],['机械限位','导向套底边']]],
+['光从 24 颗灯珠穿过一圈乳白色扩散件。试印时先看暗处能否分辨出单颗灯珠。',
+[['灯板','WS2812B × 24'],['暂用外径 / 内径',od+' / '+id+' mm'],['灯面到扩散圈','约 8 mm'],['数据线','G33 → 74AHCT125 → DI']]],
+['主控靠左，青轴在中间，右侧放转接板和电容。底座后方留出电源线缺口。电子件用外形简模表示。',
+[['左侧','ATOM Lite'],['中间','Unit Key 青轴'],['右侧','缓冲器与电容'],['电源','5 V 并联供电，共地']]]];
+const S=new THREE.Scene(),C=new THREE.OrthographicCamera(-70,70,70,-70,.1,2000);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));area.prepend(renderer.domElement);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+C.up.set(0,0,1);
+S.add(new THREE.HemisphereLight(0xfffdfb,0xc1c3c9,1.75));
+function light(x,y,z,c,p){let l=new THREE.DirectionalLight(c,p);l.position.set(x,y,z);S.add(l)}
+light(-65,-45,115,0xfffbf5,1.65);light(50,110,50,0xffffff,1.35);light(8,-30,-30,0xffeadd,.21);
+const objs={};
+for(let part of model.parts){
+ let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(part.v,3));g.setIndex(part.f);g.computeVertexNormals();
+ let mat=new THREE.MeshStandardMaterial({color:part.c,roughness:.67,metalness:.01,side:THREE.DoubleSide});
+ let m=new THREE.Mesh(g,mat);m.userData=part;objs[part.id]=m;S.add(m);
+}
+const ink=new THREE.TextureLoader().load('data:image/jpeg;base64,ISLAND_JPG',()=>{ready=true;draw()});
+const decal=new THREE.Mesh(new THREE.PlaneGeometry(cap*.83,cap*.83),new THREE.ShaderMaterial({
+  uniforms:{src:{value:ink}},transparent:true,depthWrite:false,
+  vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+  fragmentShader:'varying vec2 v;uniform sampler2D src;void main(){float k=texture2D(src,v).g;gl_FragColor=vec4(.082,.246,.174,1.-smoothstep(.21,.57,k));}'
+}));decal.position.set(-.3,-1.4,z+.044);objs['05_Palm_cap'].add(decal);
+const lens=objs['03_Diffuser'].material,bulbs=objs['LED_24'].material;
+const cable=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
+ new THREE.Vector3(0,r-3,6),new THREE.Vector3(0,r+12,3),new THREE.Vector3(7,r+40,2.35),new THREE.Vector3(31,r+78,2.35),new THREE.Vector3(83,r+138,2.35)]),64,2.2,24,false),
+ new THREE.MeshStandardMaterial({color:0xfff9eb,roughness:.74}));S.add(cable);
+const shadow=new THREE.Mesh(new THREE.PlaneGeometry(174,174),new THREE.ShaderMaterial({
+  transparent:true,depthWrite:false,uniforms:{},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+  fragmentShader:'varying vec2 v;void main(){float d=length(v-.5);float a=(1.-smoothstep(.24,.39,d))*.19+(1.-smoothstep(.24,.30,d))*.15;gl_FragColor=vec4(.16,.12,.065,a);}'
+}));shadow.position.set(3,0,-.2);S.add(shadow);
+let ready=false,mode=0,az=.27,el=.85,zoom=1,hold=0,drag=null;
+function resize(){renderer.setSize(area.clientWidth,area.clientHeight,false);draw()}
+function draw(){
+ let a=area.clientWidth/area.clientHeight,expand=mode===1;
+ let h=Math.max(expand?261:129,(expand?135:128)/a)/zoom;
+ C.top=h/2;C.bottom=-h/2;C.left=-h*a/2;C.right=-C.left;C.updateProjectionMatrix();
+ let mid=expand?91:mode===3?9:14;
+ C.position.set(350*Math.sin(az)*Math.cos(el),-350*Math.cos(az)*Math.cos(el),mid+350*Math.sin(el));C.lookAt(0,0,mid);
+ for(let m of Object.values(objs)){
+   let d=m.userData;m.visible=mode<2||d.lift<=(mode===2?47:15);
+   m.position.z=expand?({94:156,75:121,62:76,47:63,31:39,15:18,0:0}[d.lift]):0;
+   if(d.move&&mode===0)m.position.z-=hold*stroke;
+ }
+ cable.visible=mode===0;shadow.visible=el>0;
+ lens.color.set(hold?'#fff6cf':'#5cddad');lens.emissive.set(hold?'#fff1a4':'#64f9b8');lens.emissiveIntensity=hold?.75:.61;
+ bulbs.emissive.set(hold?'#ffda6c':'#44efae');bulbs.emissiveIntensity=.23;
+ renderer.render(S,C);
+}
+function view(v){
+ mode=v;zoom=1;az=mode===0?.14:.53;el=[.90,.30,1.09,1.12][mode];
+ $('intro').textContent=text[v][0];$('info').innerHTML=text[v][1].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');
+ document.querySelector('.hint').textContent=v===0?'拖动旋转 · 点一下椰岛试按':'拖动旋转 · 滚轮缩放';
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)));
+ $('push').textContent=v===0?'按一下椰岛':'合上试按';$('msg').textContent=['薄荷绿待机，按下时短暂亮起暖白光。','分解距离仅供看清各层。','灯板仅作占位，尺寸以到货实测为准。','引线与插头已省略，装壳前先试走线。'][v];
+ draw()
+}
+let token=0;
+function press(){
+ if(mode!==0)view(0);
+ let t=performance.now(),n=++token;$('msg').textContent='咔哒。这里演示按下和回弹。';
+ function step(now){if(n!==token)return;let d=now-t;hold=Math.max(0,Math.min(d/105,1,(540-d)/180));draw();if(d<550)requestAnimationFrame(step)}
+ requestAnimationFrame(step)
+}
+area.onpointerdown=e=>{area.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,az,el]};
+area.onpointermove=e=>{if(!drag)return;az=drag[2]-(e.clientX-drag[0])*.009;el=Math.min(1.55,Math.max(-.7,drag[3]+(e.clientY-drag[1])*.008));draw()};
+area.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5&&mode===0)press();drag=null};
+area.onpointercancel=()=>drag=null;
+area.onwheel=e=>{e.preventDefault();zoom=Math.min(1.9,Math.max(.72,zoom*Math.exp(-e.deltaY*.001)));draw()};
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>view(i));
+$('reset').onclick=()=>view(mode);$('push').onclick=press;
+new ResizeObserver(resize).observe(area);view(0);resize();
+</script></html>

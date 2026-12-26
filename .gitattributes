@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.stl binary
+*.jpg binary
+*.png binary
+*.step binary linguist-generated=true
+*.stl linguist-generated=true
+hardware/**/*.html linguist-generated=true
+src/button/three.min.js.txt linguist-vendored=true
+*.html text eol=lf
